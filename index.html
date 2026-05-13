@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Edilson Rodriguez Perez — Portfólio</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0a1628;
+    --navy2: #112240;
+    --blue: #1a56db;
+    --blue-light: #3b82f6;
+    --cyan: #06b6d4;
+    --cyan-light: #67e8f9;
+    --white: #f8fafc;
+    --gray: #94a3b8;
+    --gray-light: #e2e8f0;
+    --card: #112240cc;
+    --border: #1e3a5f;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--navy);
+    color: var(--white);
+    overflow-x: hidden;
+  }
+
+  /* BACKGROUND GRID */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(26,86,219,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(26,86,219,0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* GLOW ORBS */
+  .orb {
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(100px);
+    pointer-events: none;
+    z-index: 0;
+  }
+  .orb1 { width: 500px; height: 500px; background: rgba(26,86,219,0.15); top: -100px; right: -100px; }
+  .orb2 { width: 400px; height: 400px; background: rgba(6,182,212,0.1); bottom: 20%; left: -100px; }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    padding: 20px 60px;
+    display: flex; justify-content: space-between; align-items: center;
+    background: rgba(10,22,40,0.85);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.2rem;
+    color: var(--cyan);
+    letter-spacing: 0.5px;
+  }
+  .nav-links { display: flex; gap: 32px; }
+  .nav-links a {
+    color: var(--gray);
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--cyan); }
+
+  /* SECTIONS */
+  section { position: relative; z-index: 1; }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex; align-items: center;
+    padding: 120px 60px 80px;
+    max-width: 1200px; margin: 0 auto;
+  }
+  .hero-content { max-width: 700px; }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(6,182,212,0.1);
+    border: 1px solid rgba(6,182,212,0.3);
+    border-radius: 100px;
+    padding: 6px 16px;
+    font-size: 0.78rem;
+    color: var(--cyan);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    font-weight: 500;
+    margin-bottom: 28px;
+    animation: fadeUp 0.6s ease both;
+  }
+  .hero-badge::before {
+    content: '';
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--cyan);
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(1.4); }
+  }
+  .hero h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(2.8rem, 5vw, 4.2rem);
+    line-height: 1.1;
+    margin-bottom: 16px;
+    animation: fadeUp 0.6s ease 0.1s both;
+  }
+  .hero h1 span { color: var(--cyan); font-style: italic; }
+  .hero-subtitle {
+    font-size: 1.1rem;
+    color: var(--gray);
+    line-height: 1.7;
+    margin-bottom: 40px;
+    max-width: 580px;
+    animation: fadeUp 0.6s ease 0.2s both;
+  }
+  .hero-chips {
+    display: flex; flex-wrap: wrap; gap: 10px;
+    margin-bottom: 48px;
+    animation: fadeUp 0.6s ease 0.3s both;
+  }
+  .chip {
+    background: rgba(26,86,219,0.15);
+    border: 1px solid rgba(26,86,219,0.4);
+    border-radius: 6px;
+    padding: 6px 14px;
+    font-size: 0.78rem;
+    color: var(--blue-light);
+    font-weight: 500;
+  }
+  .hero-actions {
+    display: flex; gap: 16px; flex-wrap: wrap;
+    animation: fadeUp 0.6s ease 0.4s both;
+  }
+  .btn-primary {
+    background: var(--blue);
+    color: white;
+    padding: 14px 32px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.9rem;
+    transition: all 0.2s;
+    border: 1px solid transparent;
+  }
+  .btn-primary:hover { background: var(--blue-light); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(26,86,219,0.4); }
+  .btn-outline {
+    background: transparent;
+    color: var(--cyan);
+    padding: 14px 32px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.9rem;
+    border: 1px solid rgba(6,182,212,0.4);
+    transition: all 0.2s;
+  }
+  .btn-outline:hover { background: rgba(6,182,212,0.1); transform: translateY(-2px); }
+
+  /* STATS */
+  .stats-bar {
+    background: var(--navy2);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: 40px 60px;
+    display: flex; justify-content: center; gap: 80px;
+    flex-wrap: wrap;
+  }
+  .stat { text-align: center; }
+  .stat-num {
+    font-family: 'DM Serif Display', serif;
+    font-size: 2.4rem;
+    color: var(--cyan);
+    display: block;
+  }
+  .stat-label { font-size: 0.8rem; color: var(--gray); text-transform: uppercase; letter-spacing: 1px; margin-top: 4px; }
+
+  /* CONTENT SECTIONS */
+  .content-section {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 80px 60px;
+  }
+  .section-label {
+    font-size: 0.75rem;
+    color: var(--cyan);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-weight: 600;
+    margin-bottom: 12px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .section-label::after {
+    content: '';
+    flex: 1; max-width: 60px;
+    height: 1px;
+    background: var(--cyan);
+    opacity: 0.4;
+  }
+  .section-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(1.8rem, 3vw, 2.6rem);
+    margin-bottom: 48px;
+    line-height: 1.2;
+  }
+
+  /* SKILLS GRID */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+  }
+  .skill-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 28px;
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+  .skill-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--blue), var(--cyan));
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .skill-card:hover { transform: translateY(-4px); border-color: rgba(26,86,219,0.5); box-shadow: 0 20px 40px rgba(0,0,0,0.3); }
+  .skill-card:hover::before { opacity: 1; }
+  .skill-icon { font-size: 2rem; margin-bottom: 16px; }
+  .skill-card h3 { font-size: 1rem; font-weight: 600; margin-bottom: 12px; color: var(--white); }
+  .skill-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .skill-tag {
+    background: rgba(26,86,219,0.2);
+    border: 1px solid rgba(26,86,219,0.3);
+    border-radius: 4px;
+    padding: 3px 10px;
+    font-size: 0.72rem;
+    color: var(--blue-light);
+  }
+
+  /* EXPERIENCE TIMELINE */
+  .timeline { position: relative; padding-left: 32px; }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 8px; bottom: 0;
+    width: 1px;
+    background: linear-gradient(180deg, var(--blue), var(--cyan), transparent);
+  }
+  .timeline-item {
+    position: relative;
+    margin-bottom: 48px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 32px;
+    transition: border-color 0.3s;
+  }
+  .timeline-item:hover { border-color: rgba(26,86,219,0.5); }
+  .timeline-item::before {
+    content: '';
+    position: absolute;
+    left: -40px; top: 32px;
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    background: var(--blue);
+    border: 2px solid var(--cyan);
+    box-shadow: 0 0 12px rgba(6,182,212,0.5);
+  }
+  .exp-header { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 12px; margin-bottom: 8px; }
+  .exp-company { font-size: 0.78rem; color: var(--cyan); text-transform: uppercase; letter-spacing: 1px; font-weight: 600; margin-bottom: 6px; }
+  .exp-role { font-size: 1.15rem; font-weight: 700; color: var(--white); }
+  .exp-period {
+    background: rgba(6,182,212,0.1);
+    border: 1px solid rgba(6,182,212,0.2);
+    border-radius: 100px;
+    padding: 4px 14px;
+    font-size: 0.75rem;
+    color: var(--cyan);
+    white-space: nowrap;
+  }
+  .exp-desc { color: var(--gray); font-size: 0.9rem; line-height: 1.7; margin: 12px 0; }
+  .exp-bullets { list-style: none; margin-top: 16px; }
+  .exp-bullets li {
+    padding: 6px 0 6px 20px;
+    position: relative;
+    font-size: 0.88rem;
+    color: var(--gray);
+    line-height: 1.6;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+  }
+  .exp-bullets li::before {
+    content: '▸';
+    position: absolute; left: 0;
+    color: var(--cyan);
+    font-size: 0.75rem;
+  }
+  .exp-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 20px; }
+  .exp-tag {
+    background: rgba(6,182,212,0.08);
+    border: 1px solid rgba(6,182,212,0.2);
+    border-radius: 4px;
+    padding: 3px 10px;
+    font-size: 0.7rem;
+    color: var(--cyan-light);
+  }
+
+  /* ACHIEVEMENTS */
+  .achievements-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+  }
+  .achievement-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 32px;
+    display: flex; gap: 20px;
+    transition: all 0.3s;
+  }
+  .achievement-card:hover { border-color: rgba(26,86,219,0.5); transform: translateY(-3px); }
+  .achievement-icon {
+    width: 48px; height: 48px;
+    background: linear-gradient(135deg, rgba(26,86,219,0.3), rgba(6,182,212,0.3));
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.4rem;
+    flex-shrink: 0;
+  }
+  .achievement-card h3 { font-size: 0.95rem; font-weight: 600; margin-bottom: 8px; }
+  .achievement-card p { font-size: 0.85rem; color: var(--gray); line-height: 1.6; }
+
+  /* CONTACT */
+  .contact-section {
+    background: var(--navy2);
+    border-top: 1px solid var(--border);
+    padding: 80px 60px;
+    text-align: center;
+  }
+  .contact-grid {
+    display: flex; justify-content: center; gap: 32px; flex-wrap: wrap;
+    margin-top: 40px;
+  }
+  .contact-item {
+    display: flex; align-items: center; gap: 12px;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px 24px;
+    text-decoration: none;
+    color: var(--white);
+    transition: all 0.2s;
+    font-size: 0.9rem;
+  }
+  .contact-item:hover { border-color: var(--cyan); color: var(--cyan); transform: translateY(-2px); }
+  .contact-item span:first-child { font-size: 1.2rem; }
+
+  /* FOOTER */
+  footer {
+    background: var(--navy);
+    border-top: 1px solid var(--border);
+    padding: 24px 60px;
+    text-align: center;
+    font-size: 0.78rem;
+    color: var(--gray);
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @media (max-width: 768px) {
+    nav { padding: 16px 24px; }
+    .nav-links { display: none; }
+    .hero { padding: 100px 24px 60px; }
+    .stats-bar { padding: 32px 24px; gap: 32px; }
+    .content-section { padding: 60px 24px; }
+    .contact-section { padding: 60px 24px; }
+    footer { padding: 20px 24px; }
+    .timeline { padding-left: 24px; }
+    .timeline-item::before { left: -32px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="orb orb1"></div>
+<div class="orb orb2"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Edilson R. Perez</div>
+  <div class="nav-links">
+    <a href="#sobre">Sobre</a>
+    <a href="#habilidades">Habilidades</a>
+    <a href="#experiencia">Experiência</a>
+    <a href="#conquistas">Conquistas</a>
+    <a href="#contato">Contato</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div style="max-width:1200px;margin:0 auto;">
+  <div class="hero" id="sobre">
+    <div class="hero-content">
+      <div class="hero-badge">Disponível para novas oportunidades</div>
+      <h1>Edilson Rodriguez<br><span>Perez</span></h1>
+      <p class="hero-subtitle">
+        Analista de Suporte N2/N3 com mais de 8 anos de experiência em infraestrutura Microsoft, administração de ambientes corporativos e automação de processos. Fluente em espanhol.
+      </p>
+      <div class="hero-chips">
+        <div class="chip">Microsoft 365</div>
+        <div class="chip">Azure / Entra ID</div>
+        <div class="chip">Active Directory</div>
+        <div class="chip">Microsoft Intune</div>
+        <div class="chip">Microsoft Defender</div>
+        <div class="chip">PowerShell</div>
+        <div class="chip">ServiceNow</div>
+        <div class="chip">ITIL v4</div>
+        <div class="chip">Espanhol Fluente</div>
+      </div>
+      <div class="hero-actions">
+        <a href="mailto:erperez@outlook.com.br" class="btn-primary">Entrar em contato</a>
+        <a href="#experiencia" class="btn-outline">Ver experiências</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- STATS -->
+<div class="stats-bar">
+  <div class="stat">
+    <span class="stat-num">8+</span>
+    <div class="stat-label">Anos de experiência</div>
+  </div>
+  <div class="stat">
+    <span class="stat-num">N3</span>
+    <div class="stat-label">Nível de suporte</div>
+  </div>
+  <div class="stat">
+    <span class="stat-num">3</span>
+    <div class="stat-label">Empresas atendidas</div>
+  </div>
+  <div class="stat">
+    <span class="stat-num">2</span>
+    <div class="stat-label">Formações superiores</div>
+  </div>
+</div>
+
+<!-- HABILIDADES -->
+<section id="habilidades">
+  <div class="content-section">
+    <div class="section-label">Stack técnico</div>
+    <h2 class="section-title">Habilidades &<br>Competências</h2>
+    <div class="skills-grid">
+      <div class="skill-card">
+        <div class="skill-icon">☁️</div>
+        <h3>Microsoft 365 & Azure</h3>
+        <div class="skill-tags">
+          <span class="skill-tag">Exchange Online</span>
+          <span class="skill-tag">Teams</span>
+          <span class="skill-tag">SharePoint Online</span>
+          <span class="skill-tag">OneDrive</span>
+          <span class="skill-tag">Azure AD Connect</span>
+          <span class="skill-tag">Entra ID P2</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">🔐</div>
+        <h3>Segurança & Identidade</h3>
+        <div class="skill-tags">
+          <span class="skill-tag">Microsoft Defender</span>
+          <span class="skill-tag">Acesso Condicional</span>
+          <span class="skill-tag">Entra ID</span>
+          <span class="skill-tag">Active Directory</span>
+          <span class="skill-tag">GPOs</span>
+          <span class="skill-tag">MFA</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">📱</div>
+        <h3>Gestão de Dispositivos</h3>
+        <div class="skill-tags">
+          <span class="skill-tag">Microsoft Intune</span>
+          <span class="skill-tag">MDM / MAM</span>
+          <span class="skill-tag">Perfis de Configuração</span>
+          <span class="skill-tag">Conformidade</span>
+          <span class="skill-tag">Deploy de Apps</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">⚡</div>
+        <h3>Automação & Scripting</h3>
+        <div class="skill-tags">
+          <span class="skill-tag">PowerShell</span>
+          <span class="skill-tag">Power Automate</span>
+          <span class="skill-tag">Power Apps</span>
+          <span class="skill-tag">n8n</span>
+          <span class="skill-tag">Relatórios CSV</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">🖥️</div>
+        <h3>Infraestrutura & Redes</h3>
+        <div class="skill-tags">
+          <span class="skill-tag">Windows Server</span>
+          <span class="skill-tag">DNS / DHCP</span>
+          <span class="skill-tag">File Server</span>
+          <span class="skill-tag">Print Server</span>
+          <span class="skill-tag">VMs</span>
+          <span class="skill-tag">Cabeamento</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">🎯</div>
+        <h3>Gestão & Processos</h3>
+        <div class="skill-tags">
+          <span class="skill-tag">ServiceNow</span>
+          <span class="skill-tag">ITIL v4</span>
+          <span class="skill-tag">COBIT</span>
+          <span class="skill-tag">ITAM / HAM / SAM</span>
+          <span class="skill-tag">KB / POPs</span>
+          <span class="skill-tag">Auditorias</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIÊNCIA -->
+<section id="experiencia" style="background: rgba(17,34,64,0.5);">
+  <div class="content-section">
+    <div class="section-label">Trajetória profissional</div>
+    <h2 class="section-title">Experiência<br>Profissional</h2>
+    <div class="timeline">
+
+      <div class="timeline-item">
+        <div class="exp-company">iK PLUS</div>
+        <div class="exp-header">
+          <div class="exp-role">Analista de Suporte N2 Pleno a Sênior</div>
+          <div class="exp-period">Jul 2024 – Dez 2025</div>
+        </div>
+        <p class="exp-desc">Alocado no Grupo Tereos — Unidade São José (Colina/SP), responsável pela gestão completa da infraestrutura de TI da unidade e suporte técnico avançado N2/N3.</p>
+        <ul class="exp-bullets">
+          <li>Administração de usuários via Microsoft Entra ID (Azure AD), Active Directory, VMs, File Server e Print Server</li>
+          <li>Troubleshooting avançado N3 no ecossistema Microsoft (sistêmico, rede, configuração)</li>
+          <li>Gestão de dispositivos via Microsoft Intune (MDM/MAM): conformidade, perfis e deploy de apps</li>
+          <li>Monitoramento e remediação de ameaças com Microsoft Defender (Endpoint, Office 365, Identity)</li>
+          <li>Automação via PowerShell: relatórios CSV, gestão em massa de usuários, Exchange Online</li>
+          <li>Desenvolvimento de apps em Power Apps e Power Automate para gestão de ativos</li>
+          <li>Elaboração de KB e POPs para equipes de suporte N1/N2</li>
+          <li>Integração de dados entre sistemas locais e ServiceNow</li>
+          <li>Auditorias internas e controle de licenças com práticas ITIL v4 e COBIT</li>
+        </ul>
+        <div class="exp-tags">
+          <span class="exp-tag">Entra ID</span><span class="exp-tag">Intune</span><span class="exp-tag">Defender</span>
+          <span class="exp-tag">PowerShell</span><span class="exp-tag">ServiceNow</span><span class="exp-tag">ITIL v4</span>
+          <span class="exp-tag">Power Apps</span><span class="exp-tag">Active Directory</span>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="exp-company">QUALITY SOFTWARE S/A</div>
+        <div class="exp-header">
+          <div class="exp-role">Analista de Suporte N2 Pleno</div>
+          <div class="exp-period">Nov 2022 – Jun 2024</div>
+        </div>
+        <p class="exp-desc">Suporte técnico N2 no Grupo Tereos com atendimento nas unidades São José, Mandu e Andrade via ServiceNow.</p>
+        <ul class="exp-bullets">
+          <li>Suporte técnico N2 presencial, remoto e via chat a colaboradores</li>
+          <li>Administração de Active Directory, Windows Server, DNS, DHCP e GPOs</li>
+          <li>Gestão de infraestrutura e ativos de TI com foco em melhoria contínua</li>
+          <li>Gestão de incidentes e requisições via ServiceNow</li>
+          <li>Documentação de processos e incidentes críticos</li>
+        </ul>
+        <div class="exp-tags">
+          <span class="exp-tag">Active Directory</span><span class="exp-tag">Windows Server</span>
+          <span class="exp-tag">ServiceNow</span><span class="exp-tag">DNS/DHCP</span><span class="exp-tag">GPOs</span>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="exp-company">CENTRAL NET PROVEDOR DE INTERNET</div>
+        <div class="exp-header">
+          <div class="exp-role">Técnico em Redes Jr</div>
+          <div class="exp-period">Fev 2017 – Mar 2019</div>
+        </div>
+        <p class="exp-desc">Técnico de redes responsável por instalação, manutenção e suporte em campo.</p>
+        <ul class="exp-bullets">
+          <li>Instalação e manutenção de redes e cabeamento estruturado</li>
+          <li>Configuração de roteadores, switches e access points</li>
+          <li>Atendimento ao cliente em campo e help desk</li>
+          <li>Manutenção preventiva e corretiva em ambiente Windows</li>
+        </ul>
+        <div class="exp-tags">
+          <span class="exp-tag">Redes</span><span class="exp-tag">Cabeamento</span><span class="exp-tag">Help Desk</span><span class="exp-tag">Windows</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CONQUISTAS -->
+<section id="conquistas">
+  <div class="content-section">
+    <div class="section-label">Diferenciais</div>
+    <h2 class="section-title">Conquistas &<br>Formação</h2>
+    <div class="achievements-grid">
+      <div class="achievement-card">
+        <div class="achievement-icon">🏆</div>
+        <div>
+          <h3>Prêmio Kaizen</h3>
+          <p>Reconhecimento por projeto de melhoria contínua implantado em ambiente corporativo, com impacto direto na eficiência operacional.</p>
+        </div>
+      </div>
+      <div class="achievement-card">
+        <div class="achievement-icon">🎓</div>
+        <div>
+          <h3>Pós-graduação em andamento</h3>
+          <p>Especialização em Desenvolvimento de Sistemas para Internet e Dispositivos Móveis — IFSP Campus Barretos.</p>
+        </div>
+      </div>
+      <div class="achievement-card">
+        <div class="achievement-icon">🎓</div>
+        <div>
+          <h3>Superior em ADS</h3>
+          <p>Tecnólogo em Análise e Desenvolvimento de Sistemas pela UNIP — Universidade Paulista.</p>
+        </div>
+      </div>
+      <div class="achievement-card">
+        <div class="achievement-icon">🌎</div>
+        <div>
+          <h3>Espanhol Fluente</h3>
+          <p>Comunicação fluente em espanhol, facilitando atendimento e suporte a usuários e equipes em contextos internacionais.</p>
+        </div>
+      </div>
+      <div class="achievement-card">
+        <div class="achievement-icon">👨‍🏫</div>
+        <div>
+          <h3>Professor Voluntário</h3>
+          <p>Ministra aulas de Informática no CAAF voltadas ao mercado de trabalho, desenvolvendo material didático e aplicando avaliações.</p>
+        </div>
+      </div>
+      <div class="achievement-card">
+        <div class="achievement-icon">⚙️</div>
+        <div>
+          <h3>Automação com Power Apps</h3>
+          <p>Desenvolveu aplicativo interno para gestão de ativos de TI com inventário, dashboards e controle por permissões em ambiente corporativo.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<div class="contact-section" id="contato">
+  <div class="section-label" style="justify-content:center;">Vamos conversar</div>
+  <h2 style="font-family:'DM Serif Display',serif;font-size:clamp(1.8rem,3vw,2.4rem);margin-bottom:16px;">Entre em contato</h2>
+  <p style="color:var(--gray);max-width:480px;margin:0 auto;font-size:0.95rem;line-height:1.7;">
+    Disponível para oportunidades em Barretos/SP e região, modalidade presencial, híbrida ou remota.
+  </p>
+  <div class="contact-grid">
+    <a href="mailto:erperez@outlook.com.br" class="contact-item">
+      <span>✉️</span><span>erperez@outlook.com.br</span>
+    </a>
+    <a href="tel:+5517991682050" class="contact-item">
+      <span>📱</span><span>(17) 9 9168-2050</span>
+    </a>
+    <div class="contact-item">
+      <span>📍</span><span>Barretos, SP — Brasil</span>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <p>© 2026 Edilson Rodriguez Perez · Analista de Suporte N2/N3 · Portfólio Profissional</p>
+</footer>
+
+</body>
+</html>
